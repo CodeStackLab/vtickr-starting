@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://vtickr.com/blog-post-7.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Hygiene 101: Simple Habits That Protect Your Online Life - vTickr Blog</title>
+    <meta name="description" content="Learn essential cyber hygiene habits to protect your online life. Simple practices that keep your data safe and secure.">
+    <meta name="google-site-verification" content="eZtNO8mr8kPrf6rn9weFdlOP7OL-cgZxM-6SbofvBFU" />
+    <link rel="icon" type="image/png" href="images/blog/vtickr-logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e8e8e8;
+            --text-primary: #1a1a1e;
+            --text-secondary: #666666;
+            --accent: #0088cc;
+            --accent-hover: #006699;
+            --border: #d0d0d0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode {
+            --bg-primary: #0f0f1e;
+            --bg-secondary: #1a1a2e;
+            --bg-tertiary: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --accent: #00d4ff;
+            --accent-hover: #00b8e6;
+            --border: #2d2d44;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .category-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--text-primary);
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .meta-info {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            object-fit: cover;
+        }
+
+        .article-content h2 {
+            color: var(--text-primary);
+            font-size: 28px;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .article-content h3 {
+            color: var(--text-primary);
+            font-size: 22px;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .article-content p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .article-content ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        .article-content ul li {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .article-content strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .back-to-blog {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid var(--border);
+            text-align: center;
+        }
+
+        .btn-back {
+            background: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .article-content h2 {
+                font-size: 24px;
+            }
+
+            .article-content h3 {
+                font-size: 20px;
+            }
+
+            .article-content p,
+            .article-content ul li {
+                font-size: 16px;
+            }
+        }
+    
+        .main-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: var(--bg-tertiary);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            background: var(--bg-secondary);
+        }
+
+        .nav-link:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .nav-link.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .site-footer {
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+                <nav class="main-nav">
+            <a class='nav-link' href='/'>🏠 Home</a>
+            <a class='nav-link' href='/#alarm'>⏰ Alarm</a>
+            <a class='nav-link' href='/#timer'>⏱️ Timer</a>
+            <a class='nav-link' href='/#stopwatch'>⏲️ Stopwatch</a>
+            <a class='nav-link' href='/#worldclock'>🌍 World Clock</a>
+            <a class='nav-link' href='/about'>ℹ️ About</a>
+            <a class='nav-link' href='/contact'>✉️ Contact</a>
+            <a class='nav-link active' href='/blog'>📝 Blog</a>
+        </nav>
+
+
+        <a class='back-link' href='/blog'>← Back to Blog</a>
+        
+        <span class="category-badge">IT Security</span>
+        
+        <h1>Cyber Hygiene 101: Simple Habits That Protect Your Online Life</h1>
+        
+        <div class="meta-info">
+            📅 Published on January 2, 2025
+        </div>
+
+        <img src="images/blog/security3.jpg" alt="Cyber Hygiene" class="featured-image">
+
+        <div class="article-content">
+            <p>In today's digital world, our lives are deeply connected to the internet. From social media to online banking, personal information is constantly at risk. Practicing good cyber hygiene—simple habits that protect your online presence—can keep your data safe and reduce the risk of cyberattacks.</p>
+
+            <h2>What Is Cyber Hygiene?</h2>
+            <p>Cyber hygiene refers to the routine practices and precautions individuals take to maintain the security of their devices, accounts, and online information. Just like washing your hands prevents illness, good cyber habits prevent digital threats.</p>
+
+            <h2>Essential Cyber Hygiene Habits</h2>
+            
+            <h3>1. Use Strong, Unique Passwords</h3>
+            <p>Passwords are the first line of defense online. Avoid common or easily guessable passwords. Use a combination of letters, numbers, and symbols, and never reuse passwords across multiple accounts.</p>
+
+            <h3>2. Enable Two-Factor Authentication (2FA)</h3>
+            <p>Two-factor authentication adds an extra layer of security. Even if a hacker obtains your password, they cannot access your account without the second verification step, such as a code sent to your phone.</p>
+
+            <h3>3. Keep Software and Devices Updated</h3>
+            <p>Regularly update your operating system, apps, and antivirus software. Updates often include security patches that fix vulnerabilities hackers could exploit.</p>
+
+            <h3>4. Be Wary of Phishing Attempts</h3>
+            <p>Phishing attacks trick users into sharing personal information or clicking malicious links. Always verify the sender of emails or messages, and avoid clicking on suspicious links or attachments.</p>
+
+            <h3>5. Secure Your Wi-Fi Network</h3>
+            <p>Home networks should be password-protected and encrypted. Avoid using public Wi-Fi for sensitive activities like online banking unless you use a secure VPN.</p>
+
+            <h3>6. Limit Personal Information Sharing</h3>
+            <p>Be mindful of what you share on social media and online platforms. Personal details like birthdates, addresses, and financial information can be used for identity theft.</p>
+
+            <h3>7. Backup Important Data</h3>
+            <p>Regularly backing up your data ensures that you can recover information in case of a cyberattack, hardware failure, or accidental deletion. Cloud storage or external drives are good options.</p>
+
+            <h3>8. Monitor Accounts Regularly</h3>
+            <p>Check your financial and online accounts for unusual activity. Early detection of suspicious activity can prevent larger security breaches.</p>
+
+            <h2>Benefits of Practicing Good Cyber Hygiene</h2>
+            <ul>
+                <li><strong>Enhanced Security:</strong> Reduces the risk of hacking, malware, and identity theft.</li>
+                <li><strong>Peace of Mind:</strong> Knowing your data is protected allows you to use technology confidently.</li>
+                <li><strong>Improved Device Performance:</strong> Regular updates and maintenance keep devices running smoothly.</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+            <p>Cyber hygiene is a simple but powerful way to protect your online life. By adopting habits like strong passwords, two-factor authentication, regular updates, and careful online behavior, you can reduce your risk of cyber threats. Good cyber hygiene is not just for tech experts—it's essential for anyone who uses the internet.</p>
+        </div>
+
+        
+                <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🕐 vTickr Tools</h3>
+                    <ul>
+                        <li><a href='/'>🏠 Home</a></li>
+                        <li><a href='/'>Digital Clock</a></li>
+                        <li><a href='/#alarm'>Alarm Clock</a></li>
+                        <li><a href='/#timer'>Countdown Timer</a></li>
+                        <li><a href='/#stopwatch'>Stopwatch</a></li>
+                        <li><a href='/#worldclock'>World Clock</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>📝 Resources</h3>
+                    <ul>
+                        <li><a href='/blog'>Blog</a></li>
+                        <li><a href='/about'>About Us</a></li>
+                        <li><a href='/contact'>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>📋 Legal</h3>
+                    <ul>
+                        <li><a href='/privacy'>Privacy Policy</a></li>
+                        <li><a href='/terms'>Terms of Use</a></li>
+                        <li><a href='/disclaimer'>Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:20px; padding-top:15px; border-top:1px solid var(--border);">
+                <p style="color:var(--text-secondary); font-size:13px; margin-bottom:12px;">Follow us on social media</p>
+                <div style="display:flex; gap:12px; justify-content:center;">
+                    <a href="https://twitter.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-secondary);border-radius:8px;font-size:18px;text-decoration:none;" title="Twitter">🐦</a>
+                    <a href="https://facebook.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-secondary);border-radius:8px;font-size:18px;text-decoration:none;" title="Facebook">📘</a>
+                    <a href="https://instagram.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-secondary);border-radius:8px;font-size:18px;text-decoration:none;" title="Instagram">📸</a>
+                    <a href="https://pinterest.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-secondary);border-radius:8px;font-size:18px;text-decoration:none;" title="Pinterest">📌</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 vTickr. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <div class="back-to-blog">
+            <a class='btn-back' href='/blog'>← Back to All Articles</a>
+        </div>
+    </div>
+
+    <script>
+        // Sync theme with main page
+        const theme = localStorage.getItem('theme');
+        if (theme && JSON.parse(theme) === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
+
+    <!-- Scroll to Top -->
+    <button id="scrollToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top" style="position:fixed;bottom:30px;right:30px;width:48px;height:48px;background:var(--accent);color:white;border:none;border-radius:50%;font-size:22px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:998;">↑</button>
+    <script>
+        var scBtn = document.getElementById('scrollToTop');
+        window.addEventListener('scroll', function() { scBtn.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
+    </script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://vtickr.com/contact.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - vTickr</title>
+    <meta name="google-site-verification" content="eZtNO8mr8kPrf6rn9weFdlOP7OL-cgZxM-6SbofvBFU" />
+    <link rel="icon" type="image/png" href="images/blog/vtickr-logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #e8e8e8;
+            --text-primary: #1a1a1e;
+            --text-secondary: #666666;
+            --accent: #0088cc;
+            --accent-hover: #006699;
+            --border: #d0d0d0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --success: #2ed573;
+            --danger: #ff4757;
+        }
+
+        body.dark-mode {
+            --bg-primary: #0f0f1e;
+            --bg-secondary: #1a1a2e;
+            --bg-tertiary: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --accent: #00d4ff;
+            --accent-hover: #00b8e6;
+            --border: #2d2d44;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        h1 {
+            color: var(--accent);
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .math-captcha {
+            background: var(--bg-tertiary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .math-question {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .captcha-input {
+            width: 100px;
+            text-align: center;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: var(--border);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: var(--success);
+            color: white;
+            display: block;
+        }
+
+        .message.error {
+            background: var(--danger);
+            color: white;
+            display: block;
+        }
+
+        .contact-info {
+            background: var(--bg-tertiary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="main-nav" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: 30px; background: var(--bg-tertiary, #e8e8e8); padding: 15px; border-radius: 12px;">
+            <a href='/' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>🏠 Home</a>
+            <a href='/about' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>ℹ️ About</a>
+            <a href='/' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>🕐 Clock</a>
+            <a href='/#alarm' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>⏰ Alarm</a>
+            <a href='/#timer' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>⏱️ Timer</a>
+            <a href='/#stopwatch' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>⏲️ Stopwatch</a>
+            <a href='/#worldclock' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>🌍 World Clock</a>
+            <a href='/blog' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>📝 Blog</a>
+        </nav>
+
+        <a class='back-link' href='/'>← Back to vTickr</a>
+        
+        <h1>Contact Us</h1>
+        <p class="subtitle">We'd love to hear from you! Send us a message and we'll respond as soon as possible.</p>
+
+        <div id="messageBox" class="message"></div>
+
+        <form id='contactForm' method='POST' name='contact'>
+            <!-- Hidden field for Netlify -->
+            <input type="hidden" name="form-name" value="contact">
+            
+            <!-- Honeypot for spam protection (hidden from users) -->
+            <p class="hidden">
+                <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email *</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <input type="text" id="subject" name="subject" required placeholder="What is your message about?">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" required placeholder="Tell us what's on your mind..."></textarea>
+            </div>
+
+            <div class="math-captcha">
+                <div class="math-question" id="mathQuestion">What is 5 + 3?</div>
+                <input type="number" id="captchaAnswer" name="captcha-answer" class="captcha-input" placeholder="?" required>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+            <h3>Direct Email</h3>
+            <p>You can also reach us directly at:</p>
+            <p><strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="84f2f0ede7eff6c4fde5ecebebaae7ebe9">[email&#160;protected]</a></strong></p>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Sync theme with main page
+        const theme = localStorage.getItem('theme');
+        if (theme && JSON.parse(theme) === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Math CAPTCHA
+        let num1, num2, correctAnswer;
+
+        function generateCaptcha() {
+            num1 = Math.floor(Math.random() * 10) + 1;
+            num2 = Math.floor(Math.random() * 10) + 1;
+            correctAnswer = num1 + num2;
+            document.getElementById('mathQuestion').textContent = `What is ${num1} + ${num2}?`;
+        }
+
+        generateCaptcha();
+
+        // Form submission
+        const form = document.getElementById('contactForm');
+        const messageBox = document.getElementById('messageBox');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Verify CAPTCHA
+            const userAnswer = parseInt(document.getElementById('captchaAnswer').value);
+            if (userAnswer !== correctAnswer) {
+                messageBox.className = 'message error';
+                messageBox.textContent = '❌ Incorrect answer to the math question. Please try again.';
+                messageBox.style.display = 'block';
+                generateCaptcha();
+                document.getElementById('captchaAnswer').value = '';
+                return;
+            }
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Submit to Netlify
+            fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(form)).toString()
+            })
+            .then(() => {
+                messageBox.className = 'message success';
+                messageBox.textContent = '✅ Thank you! Your message has been sent successfully. We\'ll get back to you soon!';
+                messageBox.style.display = 'block';
+                
+                form.reset();
+                generateCaptcha();
+                
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                }, 5000);
+
+            })
+            .catch((error) => {
+                messageBox.className = 'message error';
+                messageBox.textContent = '❌ Something went wrong. Please try again or email us directly at vtickr@yahoo.com';
+         
