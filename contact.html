@@ -1,351 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="canonical" href="https://vtickr.com/contact.html">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - vTickr</title>
-    <meta name="google-site-verification" content="eZtNO8mr8kPrf6rn9weFdlOP7OL-cgZxM-6SbofvBFU" />
-    <link rel="icon" type="image/png" href="images/blog/vtickr-logo.png">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #f5f5f5;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #e8e8e8;
-            --text-primary: #1a1a1e;
-            --text-secondary: #666666;
-            --accent: #0088cc;
-            --accent-hover: #006699;
-            --border: #d0d0d0;
-            --shadow: rgba(0, 0, 0, 0.1);
-            --success: #2ed573;
-            --danger: #ff4757;
-        }
-
-        body.dark-mode {
-            --bg-primary: #0f0f1e;
-            --bg-secondary: #1a1a2e;
-            --bg-tertiary: #16213e;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0b0;
-            --accent: #00d4ff;
-            --accent-hover: #00b8e6;
-            --border: #2d2d44;
-            --shadow: rgba(0, 0, 0, 0.5);
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: var(--bg-secondary);
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px var(--shadow);
-        }
-
-        h1 {
-            color: var(--accent);
-            font-size: 36px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: var(--text-secondary);
-            margin-bottom: 30px;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        input[type="text"],
-        input[type="email"],
-        textarea {
-            width: 100%;
-            padding: 12px 16px;
-            background: var(--bg-tertiary);
-            border: 2px solid var(--border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-size: 16px;
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        input[type="text"]:focus,
-        input[type="email"]:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .math-captcha {
-            background: var(--bg-tertiary);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .math-question {
-            font-size: 24px;
-            font-weight: bold;
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
-
-        .captcha-input {
-            width: 100px;
-            text-align: center;
-        }
-
-        .btn {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 14px 40px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-        }
-
-        .btn:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn:disabled {
-            background: var(--border);
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .message {
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: none;
-        }
-
-        .message.success {
-            background: var(--success);
-            color: white;
-            display: block;
-        }
-
-        .message.error {
-            background: var(--danger);
-            color: white;
-            display: block;
-        }
-
-        .contact-info {
-            background: var(--bg-tertiary);
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-            text-align: center;
-        }
-
-        .contact-info h3 {
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-
-        .contact-info p {
-            color: var(--text-secondary);
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-
-            h1 {
-                font-size: 28px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact vTickr | Support &amp; Feedback</title>
+  <meta name="description" content="Contact the vTickr team for bug reports, feature suggestions, editorial feedback, or privacy inquiries at vtickr@yahoo.com.">
+  <link rel="canonical" href="https://vtickr.com/contact">
+  <meta property="og:site_name" content="vTickr">
+  <meta property="og:title" content="Contact vTickr | Support &amp; Feedback">
+  <meta property="og:description" content="Contact the vTickr team for bug reports, feature suggestions, editorial feedback, or privacy inquiries at vtickr@yahoo.com.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vtickr.com/contact">
+  <meta property="og:image" content="https://vtickr.com/images/blog/vtickr-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Contact vTickr | Support &amp; Feedback">
+  <meta name="twitter:description" content="Contact the vTickr team for bug reports, feature suggestions, editorial feedback, or privacy inquiries at vtickr@yahoo.com.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/images/blog/vtickr-logo.png">
+  <meta name="theme-color" content="#0b0f19">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      regions: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','CH','GB']
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6751598701936027" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vtickr.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://vtickr.com/contact"}]}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span>vTickr</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle color theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    
+  <section class="page-header">
     <div class="container">
-        <nav class="main-nav" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: 30px; background: var(--bg-tertiary, #e8e8e8); padding: 15px; border-radius: 12px;">
-            <a href='/' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>🏠 Home</a>
-            <a href='/about' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>ℹ️ About</a>
-            <a href='/' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>🕐 Clock</a>
-            <a href='/#alarm' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>⏰ Alarm</a>
-            <a href='/#timer' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>⏱️ Timer</a>
-            <a href='/#stopwatch' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>⏲️ Stopwatch</a>
-            <a href='/#worldclock' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>🌍 World Clock</a>
-            <a href='/blog' style='color: var(--text-primary); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 8px; background: var(--bg-secondary, #fff);'>📝 Blog</a>
-        </nav>
-
-        <a class='back-link' href='/'>← Back to vTickr</a>
-        
-        <h1>Contact Us</h1>
-        <p class="subtitle">We'd love to hear from you! Send us a message and we'll respond as soon as possible.</p>
-
-        <div id="messageBox" class="message"></div>
-
-        <form id='contactForm' method='POST' name='contact'>
-            <!-- Hidden field for Netlify -->
-            <input type="hidden" name="form-name" value="contact">
-            
-            <!-- Honeypot for spam protection (hidden from users) -->
-            <p class="hidden">
-                <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-            </p>
-
-            <div class="form-group">
-                <label for="name">Your Name *</label>
-                <input type="text" id="name" name="name" required placeholder="John Doe">
-            </div>
-
-            <div class="form-group">
-                <label for="email">Your Email *</label>
-                <input type="email" id="email" name="email" required placeholder="john@example.com">
-            </div>
-
-            <div class="form-group">
-                <label for="subject">Subject *</label>
-                <input type="text" id="subject" name="subject" required placeholder="What is your message about?">
-            </div>
-
-            <div class="form-group">
-                <label for="message">Message *</label>
-                <textarea id="message" name="message" required placeholder="Tell us what's on your mind..."></textarea>
-            </div>
-
-            <div class="math-captcha">
-                <div class="math-question" id="mathQuestion">What is 5 + 3?</div>
-                <input type="number" id="captchaAnswer" name="captcha-answer" class="captcha-input" placeholder="?" required>
-            </div>
-
-            <button type="submit" class="btn" id="submitBtn">Send Message</button>
-        </form>
-
-        <div class="contact-info">
-            <h3>Direct Email</h3>
-            <p>You can also reach us directly at:</p>
-            <p><strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="84f2f0ede7eff6c4fde5ecebebaae7ebe9">[email&#160;protected]</a></strong></p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Contact</span></nav>
+      <h1>Contact vTickr</h1>
+      <p style="color:var(--text-muted);max-width:740px;margin:0;">Questions, bug reports, feature suggestions, or privacy inquiries—reach out using the form below or by direct email.</p>
+    </div>
+  </section>
+  <section class="container article-layout">
+    <div class="prose">
+      <h2>Send Us a Message</h2>
+      <p>We read every message and aim to reply within two business days. Please include your browser name and device type if you are reporting a timer or audio issue so we can reproduce and fix it quickly.</p>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/contact?sent=1" style="display:grid;gap:16px;margin-top:20px;">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hidden"><label>Leave this field empty: <input name="bot-field"></label></p>
+        <div class="field">
+          <label for="contact-name">Your Name</label>
+          <input type="text" id="contact-name" name="name" required placeholder="Alex Rivera">
         </div>
+        <div class="field">
+          <label for="contact-email">Email Address</label>
+          <input type="email" id="contact-email" name="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="contact-topic">Topic</label>
+          <select id="contact-topic" name="topic">
+            <option value="bug">Bug Report / Audio Issue</option>
+            <option value="feature">Feature Suggestion</option>
+            <option value="editorial">Editorial / Guide Feedback</option>
+            <option value="privacy">Privacy or Advertising Inquiry</option>
+            <option value="other">General Question</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" required placeholder="How can we help?"></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+      </form>
+      <div id="contact-success" class="callout hidden" role="status" style="margin-top:20px;border-color:var(--success);">
+        <strong>Thank you!</strong> Your message has been received. We will reply to your email address as soon as possible.
+      </div>
+      <script>
+        if (window.location.search.includes('sent=1')) {
+          document.getElementById('contact-success')?.classList.remove('hidden');
+        }
+      </script>
     </div>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // Sync theme with main page
-        const theme = localStorage.getItem('theme');
-        if (theme && JSON.parse(theme) === 'dark') {
-            document.body.classList.add('dark-mode');
-        }
+    <aside>
+      <div class="sidebar-box">
+        <h2>Direct Contact</h2>
+        <p style="color:var(--text-muted);margin:0 0 10px;">Prefer regular email? Write to us anytime at:</p>
+        <p style="margin:0 0 14px;"><a href="mailto:vtickr@yahoo.com"><strong>vtickr@yahoo.com</strong></a></p>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">Typical response time: 1–2 business days.</p>
+      </div>
+      <div class="sidebar-box">
+        <h3>Before You Write</h3>
+        <ul class="sidebar-list" style="font-size:0.92rem;color:var(--text-muted);">
+          <li>If an alarm did not ring, verify your device did not enter sleep mode and click <em>Test Sound</em> first.</li>
+          <li>For cookie or consent questions, see our <a href="/privacy">Privacy Policy</a> or click <em>Privacy &amp; Cookie Settings</em> in the footer.</li>
+          <li>Looking for study or workout workflows? Check our <a href="/guides">Guides Hub</a>.</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
 
-        // Math CAPTCHA
-        let num1, num2, correctAnswer;
+  </main>
 
-        function generateCaptcha() {
-            num1 = Math.floor(Math.random() * 10) + 1;
-            num2 = Math.floor(Math.random() * 10) + 1;
-            correctAnswer = num1 + num2;
-            document.getElementById('mathQuestion').textContent = `What is ${num1} + ${num2}?`;
-        }
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" style="margin-bottom:10px;">
+            <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span>vTickr</span>
+          </a>
+          <p style="color:var(--text-muted);max-width:380px;margin:8px 0 0;">
+            Free, browser-based clock, alarm, countdown timer, stopwatch, and world clock built for distraction-free focus, study, workouts, and remote scheduling.
+          </p>
+        </div>
+        <div>
+          <h2 style="font-size:1rem;margin:0 0 12px;">Tools &amp; Guides</h2>
+          <ul class="footer-links">
+            <li><a href="/#tools">Online Clock &amp; Timer</a></li>
+            <li><a href="/pomodoro-guide">Pomodoro Technique Guide</a></li>
+            <li><a href="/timer-guide">Study Countdown Timer Guide</a></li>
+            <li><a href="/alarm-guide">Morning Routine &amp; Alarms</a></li>
+            <li><a href="/stopwatch-guide">Workout &amp; Sports Stopwatch</a></li>
+            <li><a href="/timezone-guide">Remote Team Time Zones</a></li>
+            <li><a href="/time-management">Time Management Basics</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 style="font-size:1rem;margin:0 0 12px;">Company &amp; Policies</h2>
+          <ul class="footer-links">
+            <li><a href="/blog">Productivity Blog</a></li>
+            <li><a href="/about">About vTickr</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            <li><button type="button" id="footer-cmp-trigger">Privacy &amp; Cookie Settings</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 vTickr. All rights reserved.</span>
+        <span>Questions? Email <a href="mailto:vtickr@yahoo.com">vtickr@yahoo.com</a></span>
+      </div>
+    </div>
+  </footer>
 
-        generateCaptcha();
+  <!-- Google Consent Mode v2 / CMP Banner -->
+  <div class="cmp-banner" id="vtickr-cmp-banner" role="dialog" aria-labelledby="cmp-title" aria-describedby="cmp-desc">
+    <h2 id="cmp-title" style="margin:0 0 8px;font-size:1.1rem;">Your Privacy Choices</h2>
+    <p id="cmp-desc" style="margin:0;color:var(--text-muted);font-size:0.92rem;">
+      vTickr stores your alarm and theme preferences locally in your browser. With your consent, we and our advertising partners (including Google AdSense) may use cookies or local identifiers to measure site usage and display relevant ads. See our <a href="/privacy">Privacy Policy</a> for details.
+    </p>
+    <div class="cmp-actions">
+      <button type="button" class="btn btn-primary" id="cmp-accept-all">Accept All</button>
+      <button type="button" class="btn" id="cmp-reject-all">Reject Non-Essential</button>
+      <button type="button" class="btn" id="cmp-customize">Manage Options</button>
+    </div>
+  </div>
 
-        // Form submission
-        const form = document.getElementById('contactForm');
-        const messageBox = document.getElementById('messageBox');
-        const submitBtn = document.getElementById('submitBtn');
+  <div class="cmp-modal-backdrop" id="vtickr-cmp-modal" role="dialog" aria-modal="true" aria-labelledby="cmp-modal-title">
+    <div class="cmp-modal">
+      <h2 id="cmp-modal-title" style="margin:0 0 10px;font-size:1.2rem;">Manage Consent Preferences</h2>
+      <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">
+        Choose which categories of storage and cookies you allow on vTickr. Essential storage (theme and local alarms) stays on your device only.
+      </p>
+      <div class="cmp-toggle-row">
+        <div><strong>Essential Tool Storage</strong><br><small style="color:var(--text-muted);">Saves your theme and alarm list locally.</small></div>
+        <span style="color:var(--success);font-weight:700;font-size:0.85rem;">Always Active</span>
+      </div>
+      <div class="cmp-toggle-row">
+        <label for="cmp-analytics"><strong>Analytics Storage</strong><br><small style="color:var(--text-muted);">Helps us understand page performance.</small></label>
+        <input type="checkbox" id="cmp-analytics">
+      </div>
+      <div class="cmp-toggle-row">
+        <label for="cmp-ads"><strong>Advertising Storage (Google AdSense)</strong><br><small style="color:var(--text-muted);">Allows ad delivery and frequency capping.</small></label>
+        <input type="checkbox" id="cmp-ads">
+      </div>
+      <div class="cmp-toggle-row" style="border-bottom:none;">
+        <label for="cmp-personalized"><strong>Personalized Advertising</strong><br><small style="color:var(--text-muted);">Allows ads tailored to your interests.</small></label>
+        <input type="checkbox" id="cmp-personalized">
+      </div>
+      <div class="cmp-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="cmp-modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="cmp-save-prefs">Save Preferences</button>
+      </div>
+    </div>
+  </div>
 
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            // Verify CAPTCHA
-            const userAnswer = parseInt(document.getElementById('captchaAnswer').value);
-            if (userAnswer !== correctAnswer) {
-                messageBox.className = 'message error';
-                messageBox.textContent = '❌ Incorrect answer to the math question. Please try again.';
-                messageBox.style.display = 'block';
-                generateCaptcha();
-                document.getElementById('captchaAnswer').value = '';
-                return;
-            }
-
-            // Disable submit button
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-
-            // Submit to Netlify
-            fetch('/', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: new URLSearchParams(new FormData(form)).toString()
-            })
-            .then(() => {
-                messageBox.className = 'message success';
-                messageBox.textContent = '✅ Thank you! Your message has been sent successfully. We\'ll get back to you soon!';
-                messageBox.style.display = 'block';
-                
-                form.reset();
-                generateCaptcha();
-                
-                // Re-enable button
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
-
-                // Hide success message after 5 seconds
-                setTimeout(() => {
-                    messageBox.style.display = 'none';
-                }, 5000);
-
-            })
-            .catch((error) => {
-                messageBox.className = 'message error';
-                messageBox.textContent = '❌ Something went wrong. Please try again or email us directly at vtickr@yahoo.com';
-         
+  <script src="/assets/app.js" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "vTickr - Online Clock, Alarm, Timer & Stopwatch",
+  "short_name": "vTickr",
+  "description": "Free online digital clock, alarm, countdown timer, stopwatch, and world clock.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "/images/blog/vtickr-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/blog/vtickr-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+(function () {
+  const THEME_KEY = 'vtickr_theme';
+  const CONSENT_KEY = 'vtickr_consent_v2';
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    document.body.classList.toggle('light-mode', isLight);
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(isLight));
+      const label = btn.querySelector('.theme-label');
+      if (label) label.textContent = isLight ? 'Dark' : 'Light';
+    }
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY) || 'dark';
+    applyTheme(saved);
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        localStorage.setItem(THEME_KEY, next);
+        applyTheme(next);
+      });
+    }
+  }
+
+  function initNav() {
+    const toggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('primary-nav');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
+
+  function updateGoogleConsent(prefs) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'update', {
+      ad_storage: prefs.ads ? 'granted' : 'denied',
+      ad_user_data: prefs.ads ? 'granted' : 'denied',
+      ad_personalization: prefs.personalized ? 'granted' : 'denied',
+      analytics_storage: prefs.analytics ? 'granted' : 'denied'
+    });
+  }
+
+  function saveConsent(prefs) {
+    const record = { ...prefs, updatedAt: new Date().toISOString(), version: 2 };
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+    updateGoogleConsent(record);
+    const banner = document.getElementById('vtickr-cmp-banner');
+    const modal = document.getElementById('vtickr-cmp-modal');
+    if (banner) banner.classList.remove('open');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function openCmpModal() {
+    const modal = document.getElementById('vtickr-cmp-modal');
+    if (!modal) return;
+    let current = { ads: false, personalized: false, analytics: false };
+    try {
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (raw) current = JSON.parse(raw);
+    } catch (_) {}
+    const adsEl = document.getElementById('cmp-ads');
+    const persEl = document.getElementById('cmp-personalized');
+    const anaEl = document.getElementById('cmp-analytics');
+    if (adsEl) adsEl.checked = Boolean(current.ads);
+    if (persEl) persEl.checked = Boolean(current.personalized);
+    if (anaEl) anaEl.checked = Boolean(current.analytics);
+    modal.classList.add('open');
+  }
+
+  function initCmp() {
+    const banner = document.getElementById('vtickr-cmp-banner');
+    if (!banner) return;
+
+    let saved = null;
+    try {
+      const raw = localStorage.getItem(CONSENT_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch (_) {}
+
+    if (saved) {
+      updateGoogleConsent(saved);
+    } else {
+      banner.classList.add('open');
+    }
+
+    document.getElementById('cmp-accept-all')?.addEventListener('click', () => {
+      saveConsent({ ads: true, personalized: true, analytics: true });
+    });
+    document.getElementById('cmp-reject-all')?.addEventListener('click', () => {
+      saveConsent({ ads: false, personalized: false, analytics: false });
+    });
+    document.getElementById('cmp-customize')?.addEventListener('click', openCmpModal);
+    document.getElementById('footer-cmp-trigger')?.addEventListener('click', openCmpModal);
+    document.getElementById('cmp-modal-close')?.addEventListener('click', () => {
+      document.getElementById('vtickr-cmp-modal')?.classList.remove('open');
+    });
+    document.getElementById('cmp-save-prefs')?.addEventListener('click', () => {
+      saveConsent({
+        ads: Boolean(document.getElementById('cmp-ads')?.checked),
+        personalized: Boolean(document.getElementById('cmp-personalized')?.checked),
+        analytics: Boolean(document.getElementById('cmp-analytics')?.checked)
+      });
+    });
+  }
+
+  function initBlogFilters() {
+    const buttons = document.querySelectorAll('.filter-pill[data-category]');
+    const cards = document.querySelectorAll('.post-card[data-category]');
+    if (!buttons.length || !cards.length) return;
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.category;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        cards.forEach((card) => {
+          const show = cat === 'all' || card.dataset.category === cat;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initNav();
+    initCmp();
+    initBlogFilters();
+  });
+})();

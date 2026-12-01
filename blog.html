@@ -1,873 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="canonical" href="https://vtickr.com/blog.html">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>vTickr Blog | Finance, Technology & IT Security Insights</title>
-    <meta name="description" content="Read our latest articles on financial literacy, digital payments, AI, blockchain, cybersecurity, and technology trends.">
-    <meta name="google-site-verification" content="eZtNO8mr8kPrf6rn9weFdlOP7OL-cgZxM-6SbofvBFU" />
-    <link rel="icon" type="image/png" href="images/blog/vtickr-logo.png">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #f5f5f5;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #e8e8e8;
-            --text-primary: #1a1a1e;
-            --text-secondary: #666666;
-            --accent: #0088cc;
-            --accent-hover: #006699;
-            --border: #d0d0d0;
-            --shadow: rgba(0, 0, 0, 0.1);
-        }
-
-        body.dark-mode {
-            --bg-primary: #0f0f1e;
-            --bg-secondary: #1a1a2e;
-            --bg-tertiary: #16213e;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0b0;
-            --accent: #00d4ff;
-            --accent-hover: #00b8e6;
-            --border: #2d2d44;
-            --shadow: rgba(0, 0, 0, 0.5);
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .main-header {
-            background: var(--bg-secondary);
-            padding: 20px 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px var(--shadow);
-            margin-bottom: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: var(--accent);
-        }
-
-        .logo a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--accent);
-        }
-
-        .main-nav {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .nav-link {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 10px 16px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-            background: var(--bg-tertiary);
-        }
-
-        .nav-link:hover {
-            background: var(--accent);
-            color: white;
-        }
-
-        .nav-link.active {
-            background: var(--accent);
-            color: white;
-        }
-
-        .page-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .page-header h1 {
-            color: var(--accent);
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
-
-        .header {
-            background: var(--bg-secondary);
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px var(--shadow);
-            margin-bottom: 40px;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
-
-        h1 {
-            color: var(--accent);
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
-
-        .subtitle {
-            color: var(--text-secondary);
-            font-size: 18px;
-        }
-
-        .categories {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-
-        .category-btn {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
-            border: 2px solid var(--border);
-            padding: 10px 20px;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .category-btn:hover,
-        .category-btn.active {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-        }
-
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .blog-card {
-            background: var(--bg-secondary);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px var(--shadow);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .blog-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 30px var(--shadow);
-        }
-
-        .blog-image {
-            width: 100%;
-            height: 200px;
-            background: var(--bg-tertiary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 60px;
-        }
-
-        .blog-content {
-            padding: 25px;
-        }
-
-        .blog-date {
-            color: var(--text-secondary);
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-
-        .blog-title {
-            color: var(--text-primary);
-            font-size: 22px;
-            font-weight: 600;
-            margin-bottom: 10px;
-            line-height: 1.3;
-        }
-
-        .blog-excerpt {
-            color: var(--text-secondary);
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .read-more {
-            color: var(--accent);
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .read-more:hover {
-            color: var(--accent-hover);
-        }
-
-        .featured-post {
-            background: var(--bg-secondary);
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 4px 20px var(--shadow);
-            margin-bottom: 40px;
-            border: 2px solid var(--accent);
-        }
-
-        .featured-badge {
-            background: var(--accent);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
-
-        .featured-title {
-            color: var(--text-primary);
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .featured-excerpt {
-            color: var(--text-secondary);
-            font-size: 18px;
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .no-posts {
-            text-align: center;
-            padding: 60px 20px;
-            background: var(--bg-secondary);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px var(--shadow);
-        }
-
-        .no-posts h2 {
-            color: var(--accent);
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-
-        .no-posts p {
-            color: var(--text-secondary);
-        }
-
-        .site-footer {
-            background: var(--bg-secondary);
-            border-radius: 16px;
-            padding: 40px;
-            margin-top: 60px;
-            box-shadow: 0 4px 20px var(--shadow);
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 30px;
-        }
-
-        .footer-section h3 {
-            color: var(--accent);
-            font-size: 18px;
-            margin-bottom: 20px;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .footer-section li {
-            margin-bottom: 12px;
-        }
-
-        .footer-section a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: var(--accent);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 2px solid var(--border);
-            color: var(--text-secondary);
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 32px;
-            }
-
-            .featured-title {
-                font-size: 24px;
-            }
-
-            .blog-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .header {
-                padding: 20px;
-            }
-
-            .featured-post {
-                padding: 25px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity, Study &amp; Timing Blog | vTickr</title>
+  <meta name="description" content="20 practical articles on focus blocks, active recall studying, workout intervals, morning routines, and cross-timezone remote work.">
+  <link rel="canonical" href="https://vtickr.com/blog">
+  <meta property="og:site_name" content="vTickr">
+  <meta property="og:title" content="Productivity, Study &amp; Timing Blog | vTickr">
+  <meta property="og:description" content="20 practical articles on focus blocks, active recall studying, workout intervals, morning routines, and cross-timezone remote work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vtickr.com/blog">
+  <meta property="og:image" content="https://vtickr.com/images/blog/vtickr-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Productivity, Study &amp; Timing Blog | vTickr">
+  <meta name="twitter:description" content="20 practical articles on focus blocks, active recall studying, workout intervals, morning routines, and cross-timezone remote work.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/images/blog/vtickr-logo.png">
+  <meta name="theme-color" content="#0b0f19">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      regions: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','CH','GB']
+    });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6751598701936027" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vtickr.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://vtickr.com/blog"}]}</script>
 </head>
 <body>
-    <div class="container">
-        <header class="main-header">
-            <div class="logo">
-                <a href='/' style='display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent);'>
-                    <img src="images/blog/vtickr-logo.png" alt="vTickr Logo" style="height: 36px;">
-                    vTickr
-                </a>
-            </div>
-            <nav class="main-nav">
-                <a class='nav-link' href='/'>🏠 Home</a>
-                <a class='nav-link' href='/#alarm'>⏰ Alarm</a>
-                <a class='nav-link' href='/#timer'>⏱️ Timer</a>
-                <a class='nav-link' href='/#stopwatch'>⏲️ Stopwatch</a>
-                <a class='nav-link' href='/#worldclock'>🌍 World Clock</a>
-                <a class='nav-link' href='/about'>ℹ️ About</a>
-                <a class='nav-link' href='/contact'>✉️ Contact</a>
-                <a class='nav-link active' href='/blog'>📝 Blog</a>
-            </nav>
-        </header>
-
-        <div class="page-header">
-            <h1>📝 vTickr Blog</h1>
-            <p class="subtitle">Insights on Time Management, Productivity, Finance & Technology</p>
-        </div>
-
-        <div class="categories">
-            <button class="category-btn active" data-category="all">All Posts</button>
-            <button class="category-btn" data-category="productivity">Productivity</button>
-            <button class="category-btn" data-category="finance">Finance</button>
-            <button class="category-btn" data-category="it">IT Security</button>
-            <button class="category-btn" data-category="technology">Technology</button>
-        </div>
-
-        <div class="featured-post">
-            <span class="featured-badge">⭐ FEATURED</span>
-            <h2 class="featured-title">The Pomodoro Technique: A Complete Guide to Focused Work</h2>
-            <p class="featured-excerpt">
-                Master the art of focused work with the Pomodoro Technique. Learn how 25-minute intervals can transform your productivity, reduce mental fatigue, and help you accomplish more in less time.
-            </p>
-            <span class="blog-date">📅 February 1, 2026</span>
-            <br><br>
-            <a class='read-more' href='/blog-post-15'>Read Full Article →</a>
-        </div>
-
-        <div class="blog-grid" id="blogGrid">
-            <!-- NEW Article 16 - Productivity - Morning Routines -->
-            <div class="blog-card" data-category="productivity">
-                <div class="blog-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 50px;">🌅</div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 2, 2026</div>
-                    <h3 class="blog-title">How to Build a Productive Morning Routine That Actually Works</h3>
-                    <p class="blog-excerpt">
-                        Create a morning routine that sets you up for success with science-backed strategies for waking up energized.
-                    </p>
-                    <a class='read-more' href='/blog-post-16'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- NEW Article 15 - Productivity - Pomodoro -->
-            <div class="blog-card" data-category="productivity">
-                <div class="blog-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 50px;">🍅</div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 1, 2026</div>
-                    <h3 class="blog-title">The Pomodoro Technique: A Complete Guide to Focused Work</h3>
-                    <p class="blog-excerpt">
-                        Master 25-minute focus sessions to boost productivity and reduce mental fatigue with this proven technique.
-                    </p>
-                    <a class='read-more' href='/blog-post-15'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- NEW Article 11 - Finance - Smart Budgeting -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance5.jpg" alt="Smart Budgeting Tips" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 24, 2026</div>
-                    <h3 class="blog-title">Smart Budgeting Tips to Take Control of Your Monthly Expenses</h3>
-                    <p class="blog-excerpt">
-                        Smart budgeting transforms chaotic spending into controlled financial progress through systematic tracking and disciplined allocation.
-                    </p>
-                    <a class='read-more' href='/blog-post-11'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- NEW Article 12 - Finance - Personal Finance Basics -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance6.jpg" alt="Personal Finance Basics" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 24, 2026</div>
-                    <h3 class="blog-title">Personal Finance Basics: How to Manage Your Money More Effectively</h3>
-                    <p class="blog-excerpt">
-                        Effective money management builds financial security through disciplined habits and informed decisions.
-                    </p>
-                    <a class='read-more' href='/blog-post-12'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- NEW Article 13 - Finance - Credit Scores -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance7.jpg" alt="Understanding Credit Scores" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 20, 2026</div>
-                    <h3 class="blog-title">Understanding Credit Scores and How to Improve Them</h3>
-                    <p class="blog-excerpt">
-                        Credit scores measure creditworthiness on a 300-850 scale with higher numbers indicating lower risk to lenders.
-                    </p>
-                    <a class='read-more' href='/blog-post-13'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- NEW Article 14 - Finance - Investing 101 -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance8.jpg" alt="Investing 101" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 21, 2026</div>
-                    <h3 class="blog-title">Investing 101: A Beginner's Guide to Building Wealth</h3>
-                    <p class="blog-excerpt">
-                        Investing grows money through compound returns over time, turning regular savings into substantial wealth.
-                    </p>
-                    <a class='read-more' href='/blog-post-14'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 1 - Finance -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance1.jpg" alt="Financial Literacy" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 5, 2025</div>
-                    <h3 class="blog-title">Why Financial Literacy Matters More in a Tech-Driven World</h3>
-                    <p class="blog-excerpt">
-                        Technology has transformed how people earn, spend, save, and invest money. In this fast-changing environment, financial literacy is essential.
-                    </p>
-                    <a class='read-more' href='/blog-post-1'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 2 - Finance -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance2.jpg" alt="Digital Payments" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 2, 2025</div>
-                    <h3 class="blog-title">The Rise of Digital Payments: Are Cashless Societies Inevitable?</h3>
-                    <p class="blog-excerpt">
-                        Digital payments have transformed the way people exchange money, reshaping everyday transactions across the globe.
-                    </p>
-                    <a class='read-more' href='/blog-post-2'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 3 - Finance -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance3.jpg" alt="AI and Personal Finance" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 3, 2025</div>
-                    <h3 class="blog-title">How AI is Changing Personal Finance for the Next Generation</h3>
-                    <p class="blog-excerpt">
-                        Artificial intelligence is reshaping the way people manage money, and its impact is especially strong for the next generation.
-                    </p>
-                    <a class='read-more' href='/blog-post-3'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 4 - Finance -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance4.jpg" alt="FinTech Startups" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 1, 2025</div>
-                    <h3 class="blog-title">FinTech Startups Disrupting Traditional Banking</h3>
-                    <p class="blog-excerpt">
-                        Financial technology is transforming the global banking industry. Innovative startups are challenging traditional banks.
-                    </p>
-                    <a class='read-more' href='/blog-post-4'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 5 - IT -->
-            <div class="blog-card" data-category="it">
-                <div class="blog-image"><img src="images/blog/security1.jpg" alt="Data Breach" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 2, 2025</div>
-                    <h3 class="blog-title">Inside a Data Breach: What Really Happens When Security Fails</h3>
-                    <p class="blog-excerpt">
-                        Data breaches have become common headlines. But what actually happens when security fails? Understanding the process can help.
-                    </p>
-                    <a class='read-more' href='/blog-post-5'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 6 - IT -->
-            <div class="blog-card" data-category="it">
-                <div class="blog-image"><img src="images/blog/security2.jpg" alt="Cybersecurity Basics" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 2, 2025</div>
-                    <h3 class="blog-title">Cybersecurity Basics: How Hackers Target Everyday Users</h3>
-                    <p class="blog-excerpt">
-                        Cybersecurity is no longer just a concern for large corporations. Everyday users are frequent targets for hackers.
-                    </p>
-                    <a class='read-more' href='/blog-post-6'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 7 - IT -->
-            <div class="blog-card" data-category="it">
-                <div class="blog-image"><img src="images/blog/security3.jpg" alt="Cyber Hygiene" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 2, 2025</div>
-                    <h3 class="blog-title">Cyber Hygiene 101: Simple Habits That Protect Your Online Life</h3>
-                    <p class="blog-excerpt">
-                        In today's digital world, our lives are deeply connected to the internet. Practicing good cyber hygiene keeps your data safe.
-                    </p>
-                    <a class='read-more' href='/blog-post-7'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 8 - Technology -->
-            <div class="blog-card" data-category="technology">
-                <div class="blog-image"><img src="images/blog/techno1.jpg" alt="Future of Work" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 2, 2025</div>
-                    <h3 class="blog-title">The Future of Work: How Automation Is Reshaping Tech Careers</h3>
-                    <p class="blog-excerpt">
-                        Automation is transforming the workplace at an unprecedented pace. Understanding how it impacts tech careers is essential.
-                    </p>
-                    <a class='read-more' href='/blog-post-8'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 9 - Technology -->
-            <div class="blog-card" data-category="technology">
-                <div class="blog-image"><img src="images/blog/techno2.jpg" alt="Social Media Algorithms" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 2, 2025</div>
-                    <h3 class="blog-title">How Social Media Platforms Use Algorithms—and What That Means for You</h3>
-                    <p class="blog-excerpt">
-                        Social media algorithms decide which content you see. Understanding how these systems work can help you make informed choices.
-                    </p>
-                    <a class='read-more' href='/blog-post-9'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 10 - Technology -->
-            <div class="blog-card" data-category="technology">
-                <div class="blog-image"><img src="images/blog/techno3.jpg" alt="Blockchain" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 January 2, 2025</div>
-                    <h3 class="blog-title">Blockchain Beyond Crypto: Real-World Uses You Should Know</h3>
-                    <p class="blog-excerpt">
-                        Blockchain technology extends far beyond cryptocurrencies. Discover how industries are using blockchain for efficiency and transparency.
-                    </p>
-                    <a class='read-more' href='/blog-post-10'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 17 - Time Management - Pomodoro -->
-            <div class="blog-card" data-category="productivity">
-                <div class="blog-image" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); display: flex; align-items: center; justify-content: center; font-size: 50px;">🍅</div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 3, 2026</div>
-                    <h3 class="blog-title">The Pomodoro Technique: How 25 Minutes Can Transform Your Productivity</h3>
-                    <p class="blog-excerpt">
-                        Learn how the Pomodoro Technique uses focused 25-minute intervals to boost productivity and reduce burnout.
-                    </p>
-                    <a class='read-more' href='/blog-post-17'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 18 - Time Management - Time Blocking -->
-            <div class="blog-card" data-category="productivity">
-                <div class="blog-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; font-size: 50px;">📅</div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 5, 2026</div>
-                    <h3 class="blog-title">Time Blocking: The Productivity Strategy Used by Top CEOs</h3>
-                    <p class="blog-excerpt">
-                        Discover how time blocking helps top executives structure their day and achieve more by eliminating distractions.
-                    </p>
-                    <a class='read-more' href='/blog-post-18'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 19 - IT Security - Password Managers -->
-            <div class="blog-card" data-category="it">
-                <div class="blog-image"><img src="images/blog/security1.jpg" alt="Password Managers" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 7, 2026</div>
-                    <h3 class="blog-title">Password Managers: Why You Need One and How to Choose the Best</h3>
-                    <p class="blog-excerpt">
-                        Password managers are essential for online security. Learn how to choose the right one to protect all your accounts.
-                    </p>
-                    <a class='read-more' href='/blog-post-19'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 20 - IT Security - VPNs -->
-            <div class="blog-card" data-category="it">
-                <div class="blog-image"><img src="images/blog/security2.jpg" alt="VPNs Explained" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 10, 2026</div>
-                    <h3 class="blog-title">VPNs Explained: Do You Really Need One and When to Use It</h3>
-                    <p class="blog-excerpt">
-                        Understand what VPNs actually protect you from, when they are genuinely useful, and how to choose a trustworthy provider.
-                    </p>
-                    <a class='read-more' href='/blog-post-20'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 21 - Technology - IoT -->
-            <div class="blog-card" data-category="technology">
-                <div class="blog-image"><img src="images/blog/techno3.jpg" alt="Internet of Things" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 12, 2026</div>
-                    <h3 class="blog-title">The Internet of Things: How Connected Devices Are Changing Everyday Life</h3>
-                    <p class="blog-excerpt">
-                        Explore how IoT devices are transforming homes, cities, and industries — and what it means for your privacy.
-                    </p>
-                    <a class='read-more' href='/blog-post-21'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 22 - Technology - Cloud Computing -->
-            <div class="blog-card" data-category="technology">
-                <div class="blog-image"><img src="images/blog/techno2.jpg" alt="Cloud Computing" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 14, 2026</div>
-                    <h3 class="blog-title">Cloud Computing Explained: Why Businesses Are Moving Everything Online</h3>
-                    <p class="blog-excerpt">
-                        Understand what cloud computing is, why businesses are adopting it rapidly, and what it means for the future of work.
-                    </p>
-                    <a class='read-more' href='/blog-post-22'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 23 - Finance - Crypto -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance1.jpg" alt="Cryptocurrency Basics" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 17, 2026</div>
-                    <h3 class="blog-title">Cryptocurrency Basics: What Every Beginner Should Know Before Investing</h3>
-                    <p class="blog-excerpt">
-                        A clear beginner's guide to cryptocurrency — what it is, how it works, the risks, and what to consider before investing.
-                    </p>
-                    <a class='read-more' href='/blog-post-23'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 24 - Finance - Emergency Fund -->
-            <div class="blog-card" data-category="finance">
-                <div class="blog-image"><img src="images/blog/finance2.jpg" alt="Emergency Fund" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 19, 2026</div>
-                    <h3 class="blog-title">Building an Emergency Fund: The Financial Safety Net Everyone Needs</h3>
-                    <p class="blog-excerpt">
-                        Learn why an emergency fund is the foundation of financial security and practical strategies to build one quickly.
-                    </p>
-                    <a class='read-more' href='/blog-post-24'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 25 - Time Management - Habits -->
-            <div class="blog-card" data-category="productivity">
-                <div class="blog-image" style="background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); display: flex; align-items: center; justify-content: center; font-size: 50px;">⚡</div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 21, 2026</div>
-                    <h3 class="blog-title">How to Stop Wasting Time: 10 Habits of Highly Productive People</h3>
-                    <p class="blog-excerpt">
-                        Discover the daily habits and mindset shifts that separate highly productive people from everyone else.
-                    </p>
-                    <a class='read-more' href='/blog-post-25'>Read More →</a>
-                </div>
-            </div>
-
-            <!-- Article 26 - IT Security - 2FA -->
-            <div class="blog-card" data-category="it">
-                <div class="blog-image"><img src="images/blog/security3.jpg" alt="Two-Factor Authentication" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                <div class="blog-content">
-                    <div class="blog-date">📅 February 24, 2026</div>
-                    <h3 class="blog-title">Two-Factor Authentication: The Simple Step That Blocks Most Hackers</h3>
-                    <p class="blog-excerpt">
-                        Learn how 2FA works and why enabling it on your accounts immediately blocks the vast majority of account attacks.
-                    </p>
-                    <a class='read-more' href='/blog-post-26'>Read More →</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer class="site-footer">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>🕐 vTickr Tools</h3>
-                    <ul>
-                        <li><a href='/'>🏠 Home</a></li>
-                        <li><a href='/'>Digital Clock</a></li>
-                        <li><a href='/#alarm'>Alarm Clock</a></li>
-                        <li><a href='/#timer'>Countdown Timer</a></li>
-                        <li><a href='/#stopwatch'>Stopwatch</a></li>
-                        <li><a href='/#worldclock'>World Clock</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>📝 Resources</h3>
-                    <ul>
-                        <li><a href='/blog'>Blog</a></li>
-                        <li><a href='/about'>About Us</a></li>
-                        <li><a href='/contact'>Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>📋 Legal</h3>
-                    <ul>
-                        <li><a href='/privacy'>Privacy Policy</a></li>
-                        <li><a href='/terms'>Terms of Use</a></li>
-                        <li><a href='/disclaimer'>Disclaimer</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div style="text-align:center; margin-top:20px; padding-top:15px; border-top:1px solid var(--border);">
-                <p style="color:var(--text-secondary); font-size:13px; margin-bottom:12px;">Follow us on social media</p>
-                <div style="display:flex; gap:12px; justify-content:center;">
-                    <a href="https://twitter.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-tertiary);border-radius:8px;font-size:18px;text-decoration:none;">🐦</a>
-                    <a href="https://facebook.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-tertiary);border-radius:8px;font-size:18px;text-decoration:none;">📘</a>
-                    <a href="https://instagram.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-tertiary);border-radius:8px;font-size:18px;text-decoration:none;">📸</a>
-                    <a href="https://pinterest.com/vtickr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;background:var(--bg-tertiary);border-radius:8px;font-size:18px;text-decoration:none;">📌</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>© 2026 vTickr. All rights reserved.</p>
-            </div>
-        </footer>
-
-        <div class="no-posts" id="noPosts" style="display: none;">
-            <h2>No posts found</h2>
-            <p>Try selecting a different category or check back soon for new content!</p>
-        </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span>vTickr</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#tools">Tools</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/blog" aria-current="page">Blog</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle color theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <script>
-        // Sync theme with main page
-        const theme = localStorage.getItem('theme');
-        if (theme && JSON.parse(theme) === 'light') {
-            document.body.classList.add('dark-mode');
-        } else {
-            document.body.classList.add('dark-mode');
-        }
-        
-        // Check actual theme
-        const actualTheme = localStorage.getItem('theme');
-        if (actualTheme) {
-            const themeValue = JSON.parse(actualTheme);
-            if (themeValue === 'light') {
-                document.body.classList.remove('dark-mode');
-            }
-        } else {
-            // Default is light mode
-            document.body.classList.remove('dark-mode');
-        }
+  <main id="main-content">
+    
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Blog</span></nav>
+      <h1>vTickr Productivity &amp; Timing Blog</h1>
+      <p style="color:var(--text-muted);max-width:740px;margin:0;">Practical, original articles on deep focus, study methods, time blocking, workout interval timing, sleep routines, and global remote scheduling.</p>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:48px;">
+    <div class="filter-bar" role="group" aria-label="Filter articles by category">
+      <button type="button" class="filter-pill active" data-category="all" aria-pressed="true">All (20)</button>
+      <button type="button" class="filter-pill" data-category="Focus &amp; Study" aria-pressed="false">Focus &amp; Study</button>
+      <button type="button" class="filter-pill" data-category="Time Management" aria-pressed="false">Time Management</button>
+      <button type="button" class="filter-pill" data-category="Fitness &amp; Intervals" aria-pressed="false">Fitness &amp; Intervals</button>
+      <button type="button" class="filter-pill" data-category="Time Zones &amp; Remote Work" aria-pressed="false">Time Zones &amp; Remote Work</button>
+      <button type="button" class="filter-pill" data-category="Sleep &amp; Routines" aria-pressed="false">Sleep &amp; Routines</button>
+    </div>
+    <!-- ADSENSE_SLOT: blog_index_top (reserved placeholder; activate after approval) -->
+    <div class="card-grid">
+      <article class="card post-card" data-category="Focus &amp; Study">
+        <span class="badge">Focus &amp; Study • 6 min read</span>
+        <h2><a href="/blog-post-1">How Single-Tasking in 25-Minute Blocks Cuts Mental Fatigue</a></h2>
+        <p>Why constant tab switching drains your energy and how short, single-task countdown blocks help you finish deep work with less stress.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Focus &amp; Study">
+        <span class="badge">Focus &amp; Study • 6 min read</span>
+        <h2><a href="/blog-post-2">Active Recall vs. Passive Reading: Structuring Timed Study Sessions</a></h2>
+        <p>Replace passive highlighting with timed active-recall sprints using a browser countdown timer to remember more in less study time.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Focus &amp; Study">
+        <span class="badge">Focus &amp; Study • 6 min read</span>
+        <h2><a href="/blog-post-3">How to Beat Procrastination with the 10-Minute Timer Rule</a></h2>
+        <p>Stuck avoiding a big project? Learn how committing to just 10 minutes on a countdown timer lowers resistance and sparks real progress.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Focus &amp; Study">
+        <span class="badge">Focus &amp; Study • 6 min read</span>
+        <h2><a href="/blog-post-4">Exam Pacing Strategies: Practicing Under Real Clock Conditions</a></h2>
+        <p>Learn how to budget minutes per question, avoid getting stuck on tough prompts, and practice exam pacing with an online countdown timer.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Management">
+        <span class="badge">Time Management • 6 min read</span>
+        <h2><a href="/blog-post-5">Time Blocking for Beginners: How to Plan a Realistic Workday</a></h2>
+        <p>A straightforward guide to time blocking your calendar without over-scheduling, plus how to pair blocks with countdown timers.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Management">
+        <span class="badge">Time Management • 6 min read</span>
+        <h2><a href="/blog-post-6">Task Batching: Grouping Small Chores to Protect Deep Focus</a></h2>
+        <p>Stop letting tiny emails, messages, and admin errands interrupt your best hours. Learn how task batching restores uninterrupted focus.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Management">
+        <span class="badge">Time Management • 6 min read</span>
+        <h2><a href="/blog-post-7">The Power of Buffer Time: Why Overpacked Schedules Fail</a></h2>
+        <p>Learn why leaving 20% of your schedule unscheduled prevents daily domino effects, reduces stress, and helps you finish priority work.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Management">
+        <span class="badge">Time Management • 6 min read</span>
+        <h2><a href="/blog-post-8">How to Run a 5-Minute End-of-Day Shutdown Ritual</a></h2>
+        <p>Close out your workday cleanly with a 5-minute shutdown checklist and recurring alarm so work stress does not follow you into the evening.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Fitness &amp; Intervals">
+        <span class="badge">Fitness &amp; Intervals • 6 min read</span>
+        <h2><a href="/blog-post-9">HIIT Interval Timing: Balancing Work and Rest with Precision</a></h2>
+        <p>How accurate countdowns and stopwatch splits keep high-intensity interval workouts honest, consistent, and easier to progress.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Management">
+        <span class="badge">Time Management • 6 min read</span>
+        <h2><a href="/blog-post-10">10 Everyday Time-Wasters and How Simple Timers Fix Them</a></h2>
+        <p>Identify the sneaky daily habits that quietly eat two hours a day—and replace them with simple, low-friction timing boundaries.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Fitness &amp; Intervals">
+        <span class="badge">Fitness &amp; Intervals • 6 min read</span>
+        <h2><a href="/blog-post-11">Rest Period Timing Between Strength Sets: How Long Should You Wait?</a></h2>
+        <p>Use an online stopwatch or countdown timer to keep strength rest periods consistent—improving workout quality without dragging out gym sessions.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Fitness &amp; Intervals">
+        <span class="badge">Fitness &amp; Intervals • 6 min read</span>
+        <h2><a href="/blog-post-12">Running Pace and Lap Splits: How to Use Split Timing for Better Endurance</a></h2>
+        <p>Learn what negative splits are, why lap timing prevents early burnout in running and cycling, and how to review split data.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Fitness &amp; Intervals">
+        <span class="badge">Fitness &amp; Intervals • 6 min read</span>
+        <h2><a href="/blog-post-13">Desk Stretching and Movement Breaks: Using Hourly Alarms for Comfort</a></h2>
+        <p>Sitting still for four hours stiffens your back and neck. Learn how gentle hourly alarms keep you moving without breaking focus.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Zones &amp; Remote Work">
+        <span class="badge">Time Zones &amp; Remote Work • 6 min read</span>
+        <h2><a href="/blog-post-14">How to Coordinate Meetings Across US, UK, India, and APAC Time Zones</a></h2>
+        <p>Practical overlap windows, rotating schedules, and clear formatting tips for teams working across America, Europe, India, and Asia-Pacific.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Zones &amp; Remote Work">
+        <span class="badge">Time Zones &amp; Remote Work • 6 min read</span>
+        <h2><a href="/blog-post-15">Daylight Saving Time Explained: Avoiding Calendar Mistakes Twice a Year</a></h2>
+        <p>Why New York, London, and Tokyo shift offsets at different weeks in March and October—and how to keep remote meetings accurate.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Sleep &amp; Routines">
+        <span class="badge">Sleep &amp; Routines • 6 min read</span>
+        <h2><a href="/blog-post-16">How to Build a Productive Morning Routine That Actually Works</a></h2>
+        <p>Design a realistic, low-stress morning routine with clear time anchors, offline preparation, and gentle alarms.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Zones &amp; Remote Work">
+        <span class="badge">Time Zones &amp; Remote Work • 6 min read</span>
+        <h2><a href="/blog-post-17">Async-First Communication: Working Smoothly Across Continents</a></h2>
+        <p>Reduce meeting fatigue across time zones with clear written updates, Loom-style walkthroughs, and protected focus blocks.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Time Zones &amp; Remote Work">
+        <span class="badge">Time Zones &amp; Remote Work • 6 min read</span>
+        <h2><a href="/blog-post-18">Managing Freelance Client Calls Across Multiple Time Zones</a></h2>
+        <p>How freelancers and consultants schedule client calls without burning out, using world clocks and dedicated call blocks.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Sleep &amp; Routines">
+        <span class="badge">Sleep &amp; Routines • 6 min read</span>
+        <h2><a href="/blog-post-19">Why Hitting Snooze Backfires—and Simple Ways to Stop</a></h2>
+        <p>Understand why fragmented snooze sleep leaves you groggier and how single-alarm habits plus morning anchors help you start cleanly.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+      <article class="card post-card" data-category="Sleep &amp; Routines">
+        <span class="badge">Sleep &amp; Routines • 6 min read</span>
+        <h2><a href="/blog-post-20">Building an Evening Wind-Down Routine with a 30-Minute Cutoff Alarm</a></h2>
+        <p>Improve evening relaxation and next-day focus by setting a consistent screen-cutoff alarm 30 minutes before bed.</p>
+        <div style="margin-top:auto;font-size:0.85rem;color:var(--text-muted);">By vTickr Editorial Team • Dec 1, 2026</div>
+      </article>
+    </div>
+  </section>
 
-        // Category filtering
-        const categoryBtns = document.querySelectorAll('.category-btn');
-        const blogGrid = document.getElementById('blogGrid');
-        const noPosts = document.getElementById('noPosts');
+  </main>
 
-        categoryBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Update active button
-                categoryBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" style="margin-bottom:10px;">
+            <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span>vTickr</span>
+          </a>
+          <p style="color:var(--text-muted);max-width:380px;margin:8px 0 0;">
+            Free, browser-based clock, alarm, countdown timer, stopwatch, and world clock built for distraction-free focus, study, workouts, and remote scheduling.
+          </p>
+        </div>
+        <div>
+          <h2 style="font-size:1rem;margin:0 0 12px;">Tools &amp; Guides</h2>
+          <ul class="footer-links">
+            <li><a href="/#tools">Online Clock &amp; Timer</a></li>
+            <li><a href="/pomodoro-guide">Pomodoro Technique Guide</a></li>
+            <li><a href="/timer-guide">Study Countdown Timer Guide</a></li>
+            <li><a href="/alarm-guide">Morning Routine &amp; Alarms</a></li>
+            <li><a href="/stopwatch-guide">Workout &amp; Sports Stopwatch</a></li>
+            <li><a href="/timezone-guide">Remote Team Time Zones</a></li>
+            <li><a href="/time-management">Time Management Basics</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 style="font-size:1rem;margin:0 0 12px;">Company &amp; Policies</h2>
+          <ul class="footer-links">
+            <li><a href="/blog">Productivity Blog</a></li>
+            <li><a href="/about">About vTickr</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
+            <li><a href="/sitemap.xml">XML Sitemap</a></li>
+            <li><button type="button" id="footer-cmp-trigger">Privacy &amp; Cookie Settings</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 vTickr. All rights reserved.</span>
+        <span>Questions? Email <a href="mailto:vtickr@yahoo.com">vtickr@yahoo.com</a></span>
+      </div>
+    </div>
+  </footer>
 
-                const category = btn.dataset.category;
-                const cards = document.querySelectorAll('.blog-card');
+  <!-- Google Consent Mode v2 / CMP Banner -->
+  <div class="cmp-banner" id="vtickr-cmp-banner" role="dialog" aria-labelledby="cmp-title" aria-describedby="cmp-desc">
+    <h2 id="cmp-title" style="margin:0 0 8px;font-size:1.1rem;">Your Privacy Choices</h2>
+    <p id="cmp-desc" style="margin:0;color:var(--text-muted);font-size:0.92rem;">
+      vTickr stores your alarm and theme preferences locally in your browser. With your consent, we and our advertising partners (including Google AdSense) may use cookies or local identifiers to measure site usage and display relevant ads. See our <a href="/privacy">Privacy Policy</a> for details.
+    </p>
+    <div class="cmp-actions">
+      <button type="button" class="btn btn-primary" id="cmp-accept-all">Accept All</button>
+      <button type="button" class="btn" id="cmp-reject-all">Reject Non-Essential</button>
+      <button type="button" class="btn" id="cmp-customize">Manage Options</button>
+    </div>
+  </div>
 
-                let visibleCount = 0;
+  <div class="cmp-modal-backdrop" id="vtickr-cmp-modal" role="dialog" aria-modal="true" aria-labelledby="cmp-modal-title">
+    <div class="cmp-modal">
+      <h2 id="cmp-modal-title" style="margin:0 0 10px;font-size:1.2rem;">Manage Consent Preferences</h2>
+      <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.9rem;">
+        Choose which categories of storage and cookies you allow on vTickr. Essential storage (theme and local alarms) stays on your device only.
+      </p>
+      <div class="cmp-toggle-row">
+        <div><strong>Essential Tool Storage</strong><br><small style="color:var(--text-muted);">Saves your theme and alarm list locally.</small></div>
+        <span style="color:var(--success);font-weight:700;font-size:0.85rem;">Always Active</span>
+      </div>
+      <div class="cmp-toggle-row">
+        <label for="cmp-analytics"><strong>Analytics Storage</strong><br><small style="color:var(--text-muted);">Helps us understand page performance.</small></label>
+        <input type="checkbox" id="cmp-analytics">
+      </div>
+      <div class="cmp-toggle-row">
+        <label for="cmp-ads"><strong>Advertising Storage (Google AdSense)</strong><br><small style="color:var(--text-muted);">Allows ad delivery and frequency capping.</small></label>
+        <input type="checkbox" id="cmp-ads">
+      </div>
+      <div class="cmp-toggle-row" style="border-bottom:none;">
+        <label for="cmp-personalized"><strong>Personalized Advertising</strong><br><small style="color:var(--text-muted);">Allows ads tailored to your interests.</small></label>
+        <input type="checkbox" id="cmp-personalized">
+      </div>
+      <div class="cmp-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="cmp-modal-close">Cancel</button>
+        <button type="button" class="btn btn-primary" id="cmp-save-prefs">Save Preferences</button>
+      </div>
+    </div>
+  </div>
 
-                cards.forEach(card => {
-                    if (category === 'all' || card.dataset.category === category) {
-                        card.style.display = 'block';
-                        visibleCount++;
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-
-                // Show/hide no posts message
-                if (visibleCount === 0) {
-                    blogGrid.style.display = 'none';
-                    noPosts.style.display = 'block';
-                } else {
-                    blogGrid.style.display = 'grid';
-                    noPosts.style.display = 'none';
-                }
-            });
-        });
-    </script>
-
-    <!-- Scroll to Top -->
-    <button id="scrollToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top" style="position:fixed;bottom:30px;right:30px;width:48px;height:48px;background:var(--accent);color:white;border:none;border-radius:50%;font-size:22px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.3);z-index:998;">↑</button>
-    <script>
-        var scBtn = document.getElementById('scrollToTop');
-        window.addEventListener('scroll', function() { scBtn.style.display = window.scrollY > 300 ? 'flex' : 'none'; });
-    </script>
+  <script src="/assets/app.js" defer></script>
+  
 </body>
 </html>
