@@ -69,6 +69,7 @@
     const hash = window.location.hash.replace('#', '');
     if (['clock', 'alarm', 'timer', 'stopwatch', 'world'].includes(hash)) {
       activate(hash);
+      document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
