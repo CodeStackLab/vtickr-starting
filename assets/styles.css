@@ -538,6 +538,17 @@ a:hover { text-decoration: underline; }
   margin-bottom: 24px;
   display: block;
 }
+.card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
 .card h2, .card h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; color: var(--text); }
 .card p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
 .badge {
@@ -625,6 +636,14 @@ a:hover { text-decoration: underline; }
   align-items: center;
   gap: 12px;
 }
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after { content: "−"; }
 .faq-item p { margin: 12px 0 0; color: var(--text-muted); }
 
 /* Filter Pills */
