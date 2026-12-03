@@ -3,23 +3,23 @@
   const CONSENT_KEY = 'vtickr_consent_v2';
 
   function applyTheme(theme) {
-    const isLight = theme === 'light';
-    document.body.classList.toggle('light-mode', isLight);
+    const isDark = theme === 'dark';
+    document.body.classList.toggle('dark-mode', isDark);
     const btn = document.getElementById('theme-toggle');
     if (btn) {
-      btn.setAttribute('aria-pressed', String(isLight));
+      btn.setAttribute('aria-pressed', String(isDark));
       const label = btn.querySelector('.theme-label');
-      if (label) label.textContent = isLight ? 'Dark' : 'Light';
+      if (label) label.textContent = isDark ? 'Light' : 'Dark';
     }
   }
 
   function initTheme() {
-    const saved = localStorage.getItem(THEME_KEY) || 'dark';
+    const saved = localStorage.getItem(THEME_KEY) || 'light';
     applyTheme(saved);
     const btn = document.getElementById('theme-toggle');
     if (btn) {
       btn.addEventListener('click', () => {
-        const next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
         localStorage.setItem(THEME_KEY, next);
         applyTheme(next);
       });

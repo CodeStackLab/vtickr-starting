@@ -11,13 +11,16 @@
   <meta property="og:description" content="Free, distraction-free online digital clock, alarm, countdown timer, precision stopwatch with laps, and world clock. Runs privately in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vtickr.com/">
-  <meta property="og:image" content="https://vtickr.com/images/blog/vtickr-logo.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://vtickr.com/images/blog/focus-study.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="vTickr - Free Online Clock, Alarm, Timer, Stopwatch &amp; World Clock">
   <meta name="twitter:description" content="Free, distraction-free online digital clock, alarm, countdown timer, precision stopwatch with laps, and world clock. Runs privately in your browser.">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" href="/images/blog/vtickr-logo.png">
-  <meta name="theme-color" content="#0b0f19">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -55,7 +58,7 @@
       <div class="header-actions">
         <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Toggle color theme">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <span class="theme-label">Light</span>
+          <span class="theme-label">Dark</span>
         </button>
         <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
@@ -68,8 +71,9 @@
     
   <section class="hero">
     <div class="container">
+      <div class="hero-kicker">100% Free &bull; Browser-Native &bull; Zero Sign-Up</div>
       <h1>Free Online Clock, Alarm, Timer, Stopwatch &amp; World Clock</h1>
-      <p>Clean, fast, browser-based timing tools built for focused work, studying, workouts, and global scheduling. No sign-up required—your alarms and preferences stay private on your device.</p>
+      <p>Clean, fast, browser-based timing tools built for focused work, studying, workouts, and global scheduling. Your alarms and preferences stay private on your device.</p>
     </div>
   </section>
 
@@ -90,8 +94,10 @@
 
       <!-- Clock Panel -->
       <div class="tool-panel active" role="tabpanel" aria-labelledby="tab-clock" data-panel="clock">
-        <div class="display-readout" id="clock-readout" aria-live="off">00:00:00</div>
-        <div class="display-sub" id="clock-date">Loading local date and time zone...</div>
+        <div class="display-bezel">
+          <div class="display-readout" id="clock-readout" aria-live="off">00:00:00</div>
+          <div class="display-sub" id="clock-date">Loading local date and time zone...</div>
+        </div>
         <div class="controls-row">
           <button type="button" class="btn btn-primary" id="toggle-24h">Switch to 24-Hour</button>
         </div>
@@ -124,7 +130,10 @@
 
       <!-- Timer Panel -->
       <div class="tool-panel" role="tabpanel" aria-labelledby="tab-timer" data-panel="timer">
-        <div class="display-readout" id="timer-readout">00:25:00</div>
+        <div class="display-bezel">
+          <div class="display-readout" id="timer-readout">00:25:00</div>
+          <div class="display-sub">Countdown Timer &bull; Audio chime plays on completion</div>
+        </div>
         <div class="controls-row">
           <button type="button" class="btn" data-preset-min="5">5 min Break</button>
           <button type="button" class="btn" data-preset-min="15">15 min Sprint</button>
@@ -147,7 +156,10 @@
 
       <!-- Stopwatch Panel -->
       <div class="tool-panel" role="tabpanel" aria-labelledby="tab-stopwatch" data-panel="stopwatch">
-        <div class="display-readout" id="sw-readout">00:00:00.00</div>
+        <div class="display-bezel">
+          <div class="display-readout" id="sw-readout">00:00:00.00</div>
+          <div class="display-sub">Centisecond Precision &bull; Tap Lap to record split times</div>
+        </div>
         <div class="controls-row">
           <button type="button" class="btn btn-primary" id="sw-start">Start</button>
           <button type="button" class="btn" id="sw-lap">Lap</button>
@@ -215,35 +227,65 @@
   <section class="section container">
     <h2 class="section-title">In-Depth Timing &amp; Productivity Guides</h2>
     <div class="card-grid">
-      <article class="card">
-        <span class="badge">Guide • 7 min read</span>
-        <h3><a href="/pomodoro-guide">The Pomodoro Technique: A Practical Guide to 25/5 Focus Intervals</a></h3>
-        <p>Learn how the Pomodoro Technique works, how to customize interval lengths for deep work or studying, and how to run distraction-free sessions with vTickr.</p>
+      <article class="card card-clickable">
+        <a class="card-link" href="/pomodoro-guide">
+          <div class="card-body">
+            <span class="badge">Guide &bull; 7 min read</span>
+            <h3>The Pomodoro Technique: A Practical Guide to 25/5 Focus Intervals</h3>
+            <p>Learn how the Pomodoro Technique works, how to customize interval lengths for deep work or studying, and how to run distraction-free sessions with vTickr.</p>
+            <span class="card-readmore">Read Guide &rarr;</span>
+          </div>
+        </a>
       </article>
-      <article class="card">
-        <span class="badge">Guide • 7 min read</span>
-        <h3><a href="/alarm-guide">How to Build a Consistent Morning Routine with Online Alarms</a></h3>
-        <p>Practical steps for using online alarms, gentle chimes, and time anchors to build a calm, reliable morning routine without relying on frantic snoozing.</p>
+      <article class="card card-clickable">
+        <a class="card-link" href="/alarm-guide">
+          <div class="card-body">
+            <span class="badge">Guide &bull; 7 min read</span>
+            <h3>How to Build a Consistent Morning Routine with Online Alarms</h3>
+            <p>Practical steps for using online alarms, gentle chimes, and time anchors to build a calm, reliable morning routine without relying on frantic snoozing.</p>
+            <span class="card-readmore">Read Guide &rarr;</span>
+          </div>
+        </a>
       </article>
-      <article class="card">
-        <span class="badge">Guide • 7 min read</span>
-        <h3><a href="/stopwatch-guide">Using an Online Stopwatch for Workouts, HIIT, and Sports Timing</a></h3>
-        <p>How to use millisecond stopwatch timing and lap splits to pace intervals, track rest periods, measure running splits, and analyze workout consistency.</p>
+      <article class="card card-clickable">
+        <a class="card-link" href="/stopwatch-guide">
+          <div class="card-body">
+            <span class="badge">Guide &bull; 7 min read</span>
+            <h3>Using an Online Stopwatch for Workouts, HIIT, and Sports Timing</h3>
+            <p>How to use millisecond stopwatch timing and lap splits to pace intervals, track rest periods, measure running splits, and analyze workout consistency.</p>
+            <span class="card-readmore">Read Guide &rarr;</span>
+          </div>
+        </a>
       </article>
-      <article class="card">
-        <span class="badge">Guide • 7 min read</span>
-        <h3><a href="/timezone-guide">Time Zone Guide for Remote Teams and Global Scheduling</a></h3>
-        <p>How distributed teams avoid scheduling mistakes, handle Daylight Saving Time shifts, and find fair meeting windows using the vTickr World Clock.</p>
+      <article class="card card-clickable">
+        <a class="card-link" href="/timezone-guide">
+          <div class="card-body">
+            <span class="badge">Guide &bull; 7 min read</span>
+            <h3>Time Zone Guide for Remote Teams and Global Scheduling</h3>
+            <p>How distributed teams avoid scheduling mistakes, handle Daylight Saving Time shifts, and find fair meeting windows using the vTickr World Clock.</p>
+            <span class="card-readmore">Read Guide &rarr;</span>
+          </div>
+        </a>
       </article>
-      <article class="card">
-        <span class="badge">Guide • 7 min read</span>
-        <h3><a href="/timer-guide">How to Use a Countdown Timer for Studying and Deep Work</a></h3>
-        <p>Practical ways students and knowledge workers use countdown timers for active recall, practice exams, and distraction-free study sessions.</p>
+      <article class="card card-clickable">
+        <a class="card-link" href="/timer-guide">
+          <div class="card-body">
+            <span class="badge">Guide &bull; 7 min read</span>
+            <h3>How to Use a Countdown Timer for Studying and Deep Work</h3>
+            <p>Practical ways students and knowledge workers use countdown timers for active recall, practice exams, and distraction-free study sessions.</p>
+            <span class="card-readmore">Read Guide &rarr;</span>
+          </div>
+        </a>
       </article>
-      <article class="card">
-        <span class="badge">Guide • 8 min read</span>
-        <h3><a href="/time-management">Time Management Basics: Practical Frameworks That Actually Stick</a></h3>
-        <p>Master foundational time management habits—time blocking, prioritization, single-tasking, and realistic scheduling—using simple browser tools.</p>
+      <article class="card card-clickable">
+        <a class="card-link" href="/time-management">
+          <div class="card-body">
+            <span class="badge">Guide &bull; 8 min read</span>
+            <h3>Time Management Basics: Practical Frameworks That Actually Stick</h3>
+            <p>Master foundational time management habits—time blocking, prioritization, single-tasking, and realistic scheduling—using simple browser tools.</p>
+            <span class="card-readmore">Read Guide &rarr;</span>
+          </div>
+        </a>
       </article>
     </div>
   </section>

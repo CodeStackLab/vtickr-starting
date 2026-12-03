@@ -36,3 +36,8 @@
 - Captured 68 full-page after screenshots (desktop 1440px and mobile 390px) in `/screenshots/after/`.
 - Re-ran Lighthouse mobile audits across all 8 representative pages: Performance 99–100, Accessibility 96–100, SEO 100.
 - Generated `REPORT.pdf` with side-by-side before/after screenshots, Lighthouse comparison, AdSense policy checklist, and remaining manual steps.
+
+## Redesign & Unique Content Upgrade (2026-12-03)
+- Redesigned UI with a crisp Light-first editorial palette (plus Dark Mode toggle), `Plus Jakarta Sans` + `JetBrains Mono` typography, recessed digital tool bezel, Featured Spotlight card on `/blog`, and sticky Table of Contents on guides and articles.
+- Removed all shared/templated expansion sections across blog posts and replaced them with 100% unique, topic-specific deep-dive sections, comparison tables, and post-specific FAQs (`0` duplicate paragraphs across all 20 blog posts).
+- Fixed mobile table overflow (`overflow=false` across all 34 pages) and improved WCAG AA contrast (Accessibility 96–100, SEO 100).
