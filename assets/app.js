@@ -120,10 +120,12 @@
   function initBlogFilters() {
     const buttons = document.querySelectorAll('.filter-pill[data-category]');
     const cards = Array.from(document.querySelectorAll('.post-card[data-category]'));
+    const searchInput = document.getElementById('blog-search');
     if (!buttons.length || !cards.length) return;
 
     const PER_PAGE = 9;
     let activeCategory = 'all';
+    let searchQuery = '';
     let currentPage = 1;
 
     let nav = document.getElementById('blog-pagination');
@@ -136,7 +138,13 @@
     }
 
     function render() {
-      const matching = cards.filter((c) => activeCategory === 'all' || c.dataset.category === activeCategory);
+      const q = searchQuery.trim().toLowerCase();
+      const matching = cards.filter((c) => {
+        const catMatch = activeCategory === 'all' || c.dataset.category === activeCategory;
+        if (!catMatch) return false;
+        if (!q) return true;
+        return (c.textContent || '').toLowerCase().includes(q);
+      });
       const totalPages = Math.max(1, Math.ceil(matching.length / PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
       const start = (currentPage - 1) * PER_PAGE;
@@ -181,6 +189,14 @@
         render();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value || '';
+        currentPage = 1;
+        render();
+      });
+    }
 
     render();
   }
