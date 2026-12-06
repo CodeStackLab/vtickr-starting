@@ -60,6 +60,7 @@
     function activate(name) {
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
       panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === name));
+      if (name === 'world') renderWorldClock();
     }
 
     tabs.forEach((tab) => {
@@ -224,11 +225,12 @@
     updateClock();
     renderAlarms();
     updateTimerDisplay();
-    renderWorldClock();
     setInterval(() => {
       updateClock();
       checkAlarms();
-      renderWorldClock();
+      if (document.querySelector('.tool-panel[data-panel="world"]')?.classList.contains('active')) {
+        renderWorldClock();
+      }
     }, 1000);
 
     document.getElementById('toggle-24h')?.addEventListener('click', (e) => {
