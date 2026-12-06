@@ -78,6 +78,17 @@ a:hover { text-decoration: underline; }
 }
 .skip-link:focus { left: 0; }
 
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #4f46e5, #db2777);
+  z-index: 200;
+  transition: width 0.08s linear;
+}
+
 .container {
   width: 100%;
   max-width: var(--max-w);

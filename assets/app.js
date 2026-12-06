@@ -137,10 +137,27 @@
     });
   }
 
+  function initReadProgress() {
+    const article = document.querySelector('article.prose');
+    if (!article) return;
+    const bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    window.addEventListener('scroll', () => {
+      const rect = article.getBoundingClientRect();
+      const total = article.offsetHeight - window.innerHeight * 0.5;
+      const passed = Math.max(0, -rect.top);
+      const pct = total > 0 ? Math.min(100, (passed / total) * 100) : 0;
+      bar.style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initNav();
     initCmp();
     initBlogFilters();
+    initReadProgress();
   });
 })();
