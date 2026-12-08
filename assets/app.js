@@ -93,7 +93,7 @@
 
     if (saved) {
       updateGoogleConsent(saved);
-    } else {
+    } else if (!sessionStorage.getItem('vtickr_cmp_later')) {
       banner.classList.add('open');
     }
 
@@ -102,6 +102,10 @@
     });
     document.getElementById('cmp-reject-all')?.addEventListener('click', () => {
       saveConsent({ ads: false, personalized: false, analytics: false });
+    });
+    document.getElementById('cmp-later')?.addEventListener('click', () => {
+      try { sessionStorage.setItem('vtickr_cmp_later', '1'); } catch (_) {}
+      banner.classList.remove('open');
     });
     document.getElementById('cmp-customize')?.addEventListener('click', openCmpModal);
     document.getElementById('footer-cmp-trigger')?.addEventListener('click', openCmpModal);
